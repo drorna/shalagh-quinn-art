@@ -22,7 +22,10 @@ import path from "node:path";
 
 const TARGET = "shalagh-quinn-art";
 const SLUG = "drorna/shalagh-content";
-const BRANCH = "main";
+// Preview builds on Cloudflare Pages (CF_PAGES_BRANCH) use the content
+// branch with the same name when one exists, so a code branch and its
+// text changes can be previewed together. Production always uses main.
+const DEFAULT_BRANCH = "main";
 const token = process.env.CONTENT_REPO_TOKEN;
 // CONTENT_REPO_URL overrides the source entirely (used for local testing
 // against a file:// path, or to point at a mirror). Otherwise we build the
@@ -38,6 +41,24 @@ const url =
 function git(args, opts = {}) {
   execFileSync("git", args, { stdio: "inherit", ...opts });
 }
+
+function pickBranch() {
+  const wanted = process.env.CONTENT_REPO_BRANCH || process.env.CF_PAGES_BRANCH;
+  if (!wanted || wanted === DEFAULT_BRANCH) return DEFAULT_BRANCH;
+  try {
+    const out = execFileSync("git", ["ls-remote", "--heads", url, wanted], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    });
+    if (out.trim()) return wanted;
+  } catch {
+    /* fall through to main */
+  }
+  return DEFAULT_BRANCH;
+}
+
+const BRANCH = pickBranch();
+console.log(`[content] using content branch ${BRANCH}`);
 
 try {
   if (existsSync(path.join(TARGET, ".git"))) {

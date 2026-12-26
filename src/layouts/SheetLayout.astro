@@ -1,0 +1,127 @@
+---
+/* Layout for the pages drawn in Shalagh's Canva "Mural Exchange" board
+   (Dec 2026). Every size below is measured from the Canva board, where a
+   page is 474 units wide; --u turns one Canva unit into CSS pixels, so
+   the page scales as one sheet (390 px phone: 1u ≈ 0.82 px).
+   Fonts in the board are Canva's Arial (titles, headings, menu) and
+   Times New Roman (body, subtitles); colours black and #a6a6a6. */
+import BaseLayout from "./BaseLayout.astro";
+import SiteMenu from "../components/SiteMenu.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  class?: string;
+}
+const { title, description, class: extra } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} bare>
+  <div class:list={["sheet-page", extra]}>
+    <header class="sheet-page__top">
+      <SiteMenu tone="dark" />
+    </header>
+    <article class="sheet-page__body">
+      <slot />
+    </article>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  body.is-bare:has(.sheet-page) {
+    background: #fff;
+    color: #000;
+  }
+
+  .sheet-page {
+    --u: calc(min(100vw, 560px) / 474);
+    --sheet-serif: "Times New Roman", Times, Tinos, serif;
+    --sheet-sans: Arial, "Helvetica Neue", Helvetica, Arimo, sans-serif;
+    --sheet-grey: #a6a6a6;
+    width: min(100vw, 560px);
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: calc(25 * var(--u)) calc(22 * var(--u)) calc(100 * var(--u)) calc(21 * var(--u));
+    background: #fff;
+    color: #000;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sheet-page__top {
+    height: calc(21 * var(--u));
+  }
+
+  .sheet-page__body {
+    padding-top: calc(44.5 * var(--u));
+  }
+
+  .sheet-title {
+    margin: 0;
+    font-family: var(--sheet-sans);
+    font-weight: 700;
+    font-size: calc(56 * var(--u));
+    line-height: 1.054;
+  }
+
+  .sheet-subtitle {
+    margin: calc(1.5 * var(--u)) 0 0;
+    font-family: var(--sheet-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: calc(22.9 * var(--u));
+    line-height: 1.397;
+    color: var(--sheet-grey);
+  }
+
+  .sheet-figure {
+    margin: calc(19 * var(--u)) 0 0;
+  }
+
+  .sheet-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .sheet-heading {
+    margin: calc(27.5 * var(--u)) 0 0;
+    font-family: var(--sheet-sans);
+    font-weight: 700;
+    font-style: italic;
+    font-size: calc(21.3 * var(--u));
+    line-height: 1.36;
+    text-align: right;
+  }
+
+  .sheet-lead {
+    margin: calc(25.5 * var(--u)) 0 0;
+    font-family: var(--sheet-serif);
+    font-weight: 700;
+    font-style: italic;
+    font-size: calc(20.2 * var(--u));
+    line-height: 1.386;
+    color: var(--sheet-grey);
+  }
+
+  .sheet-text {
+    margin: calc(28 * var(--u)) 0 0;
+    font-family: var(--sheet-serif);
+    font-size: calc(20.2 * var(--u));
+    line-height: 1.386;
+  }
+
+  .sheet-lead + .sheet-text {
+    margin-top: 0;
+  }
+
+  .sheet-heading + .sheet-text {
+    margin-top: calc(44.5 * var(--u));
+  }
+
+  .sheet-text a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    text-decoration-thickness: 1px;
+  }
+</style>

@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteMenu from "../components/SiteMenu.astro";
 
 import trustTheProcess from "../assets/images/home/trust-the-process.png";
 import starRight from "../assets/images/home/star-right.png";
@@ -52,6 +53,7 @@ const handles = h.handles ?? ["@shalagh"];
     <!-- Top bar: upload + left, shalagh right — both in the same Arial
          italic face and size as the pill labels below. -->
     <header class="home-top" aria-label="site header">
+      <SiteMenu tone="dark" class="home-top__menu" />
       <a href="/upload/" class="home-top__upload" aria-label="upload">
         <span data-editable-text="home.top.uploadLabel">{h.uploadLabel ?? "upload"}</span><span
           class="home-top__upload-plus"
@@ -270,6 +272,12 @@ const handles = h.handles ?? ["@shalagh"];
     font-style: italic;
     font-size: calc(66.5 * var(--u));
     line-height: 1.15;
+  }
+
+  /* Dec 2026 site menu (Canva design) sits before "upload +" */
+  .home-top :global(.home-top__menu) {
+    align-self: center;
+    margin-right: calc(40 * var(--u));
   }
 
   .home-top__logo {

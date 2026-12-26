@@ -2,9 +2,11 @@
 import { Image } from "astro:assets";
 import { getEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteMenu from "../../components/SiteMenu.astro";
 import handMurals from "../../assets/images/murals/_hand-murals.png";
 import { tilesFor, type MuralTile } from "../../lib/mural-tiles";
 import "../../styles/mural-tiles.css";
+import { inline } from "../../lib/sheet-text";
 
 // Intro copy lives in /content/pages/murals.md so Drorna can edit it
 // from Obsidian. site_text overrides still win at runtime if set.
@@ -69,6 +71,7 @@ function tileStyle(t: MuralTile): string {
     <a href="/" class="murals-page__back" aria-label="back home">
       <span aria-hidden="true">&lt;</span>
     </a>
+    <SiteMenu tone="light" corner />
 
     <!-- Intro -->
     <section class="murals-intro">
@@ -87,8 +90,8 @@ function tileStyle(t: MuralTile): string {
         <p class="murals-intro__journey">{mf.subtitle}</p>
       )}
       <div class="murals-intro__copy">
-        {muralsIntroParas.map((p, i) => (
-          <p>{p}</p>
+        {muralsIntroParas.map((p) => (
+          <p set:html={inline(p)} />
         ))}
         {mf.end && (
           <p class="murals-intro__copy-end">{mf.end}</p>

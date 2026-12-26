@@ -1,0 +1,59 @@
+---
+/* Contact — new page (Dec 2026) in the Canva sheet style, with the
+   contact details from Shalagh's "shalagh.com" Google Doc. Words:
+   pages/contact.md in the Obsidian vault. */
+import { getEntry } from "astro:content";
+import SheetLayout from "../../layouts/SheetLayout.astro";
+
+const entry = await getEntry("pages", "contact");
+const f = entry?.data ?? { title: "contact" };
+const email = f.contactEmail ?? "shalaghquinns@gmail.com";
+const instagram =
+  f.instagram ?? [
+    { label: "main", handle: "@shalagh" },
+    { label: "art", handle: "@slowlyrememberingwhy" },
+    { label: "portraits", handle: "@30secondportraits" },
+  ];
+const igUrl = (h: string) => `https://instagram.com/${h.replace(/^@/, "")}`;
+---
+
+<SheetLayout title="contact — shalagh quinn">
+  <h1 class="sheet-title">{f.title || "contact"}</h1>
+  {f.subtitle && <p class="sheet-subtitle">{f.subtitle}</p>}
+
+  <section class="sheet-section">
+    {(f.emailLabel ?? "email") !== (f.title || "contact") && (
+      <h2 class="sheet-heading">{f.emailLabel ?? "email"}</h2>
+    )}
+    <p class="sheet-text contact-line">
+      <a href={`mailto:${email}`}>{email}</a>
+    </p>
+
+    <h2 class="sheet-heading">{f.instagramLabel ?? "instagram"}</h2>
+    <ul class="contact-list">
+      {instagram.map((i) => (
+        <li class="sheet-text">
+          <span class="contact-list__label">{i.label}:</span>{" "}
+          <a href={igUrl(i.handle)} target="_blank" rel="noopener noreferrer">{i.handle}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</SheetLayout>
+
+<style>
+  .contact-list {
+    list-style: none;
+    margin: calc(44.5 * var(--u)) 0 0;
+    padding: 0;
+  }
+  .contact-list li {
+    margin: 0;
+  }
+  .contact-list__label {
+    font-weight: 700;
+  }
+  .contact-line {
+    margin-top: calc(44.5 * var(--u));
+  }
+</style>

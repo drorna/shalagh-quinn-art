@@ -1,0 +1,251 @@
+---
+/* Site menu from Shalagh's Canva design (Dec 2026): three thin lines
+   open a black panel with about / mural exchange / portfolio / contact
+   in Arial bold italic. "portfolio" opens in place to mural, portraits
+   and paintings, set in Times New Roman as she asked.
+
+   tone: colour of the three lines — "dark" on white pages, "light" on
+   the black gallery pages. */
+interface Props {
+  tone?: "dark" | "light";
+  /* corner: pin to the page's top-right corner (gallery pages, whose
+     top-left already holds the "<" back arrow); the panel then opens
+     towards the left. */
+  corner?: boolean;
+  class?: string;
+}
+const { tone = "dark", corner = false, class: extra } = Astro.props;
+
+const path = Astro.url.pathname;
+const isOn = (href: string) => path === href || path.startsWith(href);
+const portfolio = [
+  { label: "mural", href: "/murals/" },
+  { label: "portraits", href: "/portraits/" },
+  { label: "paintings", href: "/paintings/" },
+];
+const portfolioOpen = portfolio.some((p) => isOn(p.href));
+---
+
+<div class:list={["site-menu", `site-menu--${tone}`, { "site-menu--corner": corner }, extra]} data-site-menu>
+  <button
+    type="button"
+    class="site-menu__toggle"
+    aria-label="menu"
+    aria-expanded="false"
+    aria-controls="site-menu-panel"
+    data-site-menu-toggle
+  >
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav class="site-menu__panel" id="site-menu-panel" aria-label="site" hidden data-site-menu-panel>
+    <button type="button" class="site-menu__close" aria-label="close menu" data-site-menu-close>
+      <span></span>
+    </button>
+    <ul class="site-menu__list">
+      <li><a href="/about/" aria-current={isOn("/about/") ? "page" : undefined}>about</a></li>
+      <li><a href="/mural-exchange/" aria-current={isOn("/mural-exchange/") ? "page" : undefined}>mural exchange</a></li>
+      <li>
+        <button
+          type="button"
+          class="site-menu__group"
+          aria-expanded={portfolioOpen ? "true" : "false"}
+          aria-controls="site-menu-portfolio"
+          data-site-menu-group
+        >portfolio</button>
+        <ul class="site-menu__sub" id="site-menu-portfolio" hidden={!portfolioOpen}>
+          {portfolio.map((p) => (
+            <li><a href={p.href} aria-current={isOn(p.href) ? "page" : undefined}>{p.label}</a></li>
+          ))}
+        </ul>
+      </li>
+      <li><a href="/contact/" aria-current={isOn("/contact/") ? "page" : undefined}>contact</a></li>
+    </ul>
+  </nav>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-site-menu]").forEach((root) => {
+    const toggle = root.querySelector<HTMLButtonElement>("[data-site-menu-toggle]");
+    const panel = root.querySelector<HTMLElement>("[data-site-menu-panel]");
+    const close = root.querySelector<HTMLButtonElement>("[data-site-menu-close]");
+    const group = root.querySelector<HTMLButtonElement>("[data-site-menu-group]");
+    if (!toggle || !panel) return;
+
+    const setOpen = (open: boolean) => {
+      panel.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      root.classList.toggle("is-open", open);
+      if (open) panel.querySelector<HTMLElement>("a, button:not([data-site-menu-close])")?.focus({ preventScroll: true });
+    };
+
+    toggle.addEventListener("click", () => setOpen(panel.hidden));
+    close?.addEventListener("click", () => {
+      setOpen(false);
+      toggle.focus({ preventScroll: true });
+    });
+    group?.addEventListener("click", () => {
+      const sub = document.getElementById(group.getAttribute("aria-controls") || "");
+      if (!sub) return;
+      const open = sub.hidden;
+      sub.hidden = !open;
+      group.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !panel.hidden) {
+        setOpen(false);
+        toggle.focus({ preventScroll: true });
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!panel.hidden && !root.contains(e.target as Node)) setOpen(false);
+    });
+  });
+</script>
+
+<style>
+  /* Sizes measured from the Canva board (474 units = one page width);
+     --mu turns a Canva unit into CSS pixels, like the sheet pages. */
+  .site-menu {
+    --mu: calc(min(100vw, 560px) / 474);
+    position: relative;
+    z-index: 50;
+    width: calc(36 * var(--mu));
+    height: calc(21 * var(--mu));
+  }
+
+  .site-menu--corner {
+    position: absolute;
+    top: clamp(1.7rem, 4.4vw, 3.4rem);
+    right: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .site-menu__toggle {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .site-menu__toggle span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: max(1.5px, calc(2 * var(--mu)));
+    background: #000;
+  }
+
+  .site-menu__toggle span:nth-child(1) { top: 0; }
+  .site-menu__toggle span:nth-child(2) { top: calc(9.5 * var(--mu)); }
+  .site-menu__toggle span:nth-child(3) { top: calc(19 * var(--mu)); }
+
+  .site-menu--light .site-menu__toggle span {
+    background: #fff;
+  }
+
+  /* Panel: the black frame from the board, 242 x 362 units, opened over
+     the page's top-left corner (the three lines sit 21/25 units in). */
+  .site-menu__panel {
+    position: absolute;
+    top: calc(-25 * var(--mu));
+    left: calc(-21 * var(--mu));
+    width: calc(242 * var(--mu));
+    min-height: calc(362 * var(--mu));
+    padding: calc(35 * var(--mu)) calc(20 * var(--mu)) calc(62.5 * var(--mu)) calc(37 * var(--mu));
+    background: #000;
+    color: #fff;
+    box-sizing: border-box;
+  }
+
+  .site-menu--corner .site-menu__panel {
+    left: auto;
+    right: calc(-21 * var(--mu));
+  }
+
+  .site-menu__panel[hidden] {
+    display: none;
+  }
+
+  .site-menu__close {
+    display: block;
+    position: relative;
+    left: calc(-4 * var(--mu));
+    width: calc(36 * var(--mu));
+    height: max(1.5px, calc(2 * var(--mu)));
+    padding: 0;
+    margin: 0;
+    background: #fff;
+    border: 0;
+    cursor: pointer;
+  }
+
+  /* bigger tap target around the thin line */
+  .site-menu__close::after {
+    content: "";
+    position: absolute;
+    inset: calc(-14 * var(--mu)) calc(-8 * var(--mu));
+  }
+
+  .site-menu__close span {
+    display: none;
+  }
+
+  .site-menu__list,
+  .site-menu__sub {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-menu__list {
+    margin-top: calc(73.5 * var(--mu));
+  }
+
+  .site-menu__list > li + li {
+    margin-top: calc(24 * var(--mu));
+  }
+
+  .site-menu__list a,
+  .site-menu__group {
+    display: inline-block;
+    color: #fff;
+    text-decoration: none;
+    font-family: Arial, "Helvetica Neue", Helvetica, Arimo, sans-serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: calc(21.3 * var(--mu));
+    line-height: 1.36;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .site-menu__sub {
+    padding: calc(10 * var(--mu)) 0 0 calc(16 * var(--mu));
+  }
+
+  .site-menu__sub[hidden] {
+    display: none;
+  }
+
+  .site-menu__sub li + li {
+    margin-top: calc(8 * var(--mu));
+  }
+
+  .site-menu__sub a {
+    font-family: "Times New Roman", Times, Tinos, serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  .site-menu a:hover,
+  .site-menu__group:hover {
+    opacity: 0.75;
+  }
+</style>
