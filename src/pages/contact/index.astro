@@ -22,7 +22,9 @@ const igUrl = (h: string) => `https://instagram.com/${h.replace(/^@/, "")}`;
   {f.subtitle && <p class="sheet-subtitle">{f.subtitle}</p>}
 
   <section class="sheet-section">
-    <h2 class="sheet-heading">{f.emailLabel ?? "email"}</h2>
+    {(f.emailLabel ?? "email") !== (f.title || "contact") && (
+      <h2 class="sheet-heading">{f.emailLabel ?? "email"}</h2>
+    )}
     <p class="sheet-text contact-line">
       <a href={`mailto:${email}`}>{email}</a>
     </p>
@@ -53,5 +55,6 @@ const igUrl = (h: string) => `https://instagram.com/${h.replace(/^@/, "")}`;
   }
   .contact-line {
     font-size: 18px;
+    margin-top: 26px;
   }
 </style>
