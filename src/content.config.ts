@@ -50,6 +50,14 @@ const pages = defineCollection({
     sectionPortraitsSubtitle: z.string().optional(),
     sectionPrintsSubtitle: z.string().optional(),
     handles: z.array(z.string()).optional(),
+    // Dec 2026 Canva sheet pages (about, mural exchange, contact)
+    heading: z.string().optional(),
+    lead: z.string().optional(),
+    emailLabel: z.string().optional(),
+    instagramLabel: z.string().optional(),
+    instagram: z
+      .array(z.object({ label: z.string(), handle: z.string() }))
+      .optional(),
   }),
 });
 

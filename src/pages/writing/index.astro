@@ -1,6 +1,7 @@
 ---
 import { getEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteMenu from "../../components/SiteMenu.astro";
 
 // All copy comes from /content/pages/writing.md — drorna writes prose
 // in Obsidian, each blank-line-separated chunk becomes its own paragraph.
@@ -17,6 +18,7 @@ const paragraphs = (entry?.body ?? "")
     <a href="/" class="writing-page__back" aria-label="back home">
       <span aria-hidden="true">&lt;</span>
     </a>
+    <SiteMenu tone="light" corner />
 
     <article class="writing-page__inner">
       <header class="writing-page__header">

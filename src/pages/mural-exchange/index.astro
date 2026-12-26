@@ -1,0 +1,100 @@
+---
+/* Mural Exchange — new page from Shalagh's Canva board and her
+   "shalagh.com" Google Doc (Dec 26, 2026). Words: pages/mural-exchange.md
+   in the Obsidian vault, one "## heading" per section. Photos are placed
+   here by section, the way the Canva board lays them out. */
+import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
+import type { ImageMetadata } from "astro";
+import SheetLayout from "../../layouts/SheetLayout.astro";
+import { inline, isLead, sections } from "../../lib/sheet-text";
+
+import heroShed from "../../assets/images/mural-exchange/hero-face-shed.jpg";
+import pergolaWave from "../../assets/images/mural-exchange/pergola-wave.jpg";
+import sunflowerShed from "../../assets/images/mural-exchange/sunflower-shed.jpg";
+import storyClipping from "../../assets/images/mural-exchange/story-clipping.jpg";
+
+const entry = await getEntry("pages", "mural-exchange");
+const f = entry?.data ?? { title: "Mural Exchange" };
+const parts = sections(entry?.body ?? "");
+
+type Photo = { src: ImageMetadata; alt: string };
+// Photo shown above a section (before its heading) or right under its
+// heading, keyed by the heading's slug — same order as the Canva board.
+const before: Record<string, Photo> = {
+  "how-it-works": {
+    src: pergolaWave,
+    alt: "Shalagh on a ladder painting a wave mural under a wooden pergola",
+  },
+};
+const afterHeading: Record<string, Photo> = {
+  reviews: { src: sunflowerShed, alt: "Sunflower mural on a blue garden shed" },
+  "the-story-of-painting": {
+    src: storyClipping,
+    alt: "2020 newspaper story: '2 hippie gals' are taking requests as they paint their way across BC",
+  },
+};
+
+const titleWords = (f.title || "Mural Exchange").split(/\s+/);
+---
+
+<SheetLayout title="mural exchange — shalagh quinn" description={f.subtitle}>
+  <h1 class="sheet-title">
+    {titleWords.map((w, i) => (<>{w}{i < titleWords.length - 1 && <br />}</>))}
+  </h1>
+  {f.subtitle && <p class="sheet-subtitle">{f.subtitle}</p>}
+
+  <figure class="sheet-figure">
+    <Image
+      src={heroShed}
+      alt="Face and leaves mural painted on a shed"
+      widths={[480, 720, 1000]}
+      sizes="(min-width: 560px) 524px, 92vw"
+      quality={84}
+      loading="eager"
+    />
+  </figure>
+
+  {parts.map((s) => (
+    <>
+      {before[s.slug] && (
+        <figure class="sheet-figure sheet-figure--spaced">
+          <Image
+            src={before[s.slug].src}
+            alt={before[s.slug].alt}
+            widths={[480, 720, 1000]}
+            sizes="(min-width: 560px) 524px, 92vw"
+            quality={84}
+          />
+        </figure>
+      )}
+      <section class="sheet-section">
+        {s.heading && <h2 class="sheet-heading">{s.heading}</h2>}
+        {afterHeading[s.slug] && (
+          <figure class="sheet-figure">
+            <Image
+              src={afterHeading[s.slug].src}
+              alt={afterHeading[s.slug].alt}
+              widths={[480, 720, 1000]}
+              sizes="(min-width: 560px) 524px, 92vw"
+              quality={84}
+            />
+          </figure>
+        )}
+        {s.paragraphs.map((p) =>
+          isLead(p) ? (
+            <p class="sheet-lead" set:html={inline(p.slice(1, -1))} />
+          ) : (
+            <p class="sheet-text" set:html={inline(p)} />
+          ),
+        )}
+      </section>
+    </>
+  ))}
+</SheetLayout>
+
+<style>
+  .sheet-figure--spaced {
+    margin-top: 44px;
+  }
+</style>

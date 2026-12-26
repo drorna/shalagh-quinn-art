@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import SiteMenu from "../../../components/SiteMenu.astro";
 import { allSlugs, tilesFor, type MuralTile } from "../../../lib/mural-tiles";
 import "../../../styles/mural-tiles.css";
 
@@ -59,6 +60,7 @@ function tileStyle(t: MuralTile): string {
     <a href="/murals/" class="murals-page__back" aria-label="back to murals">
       <span aria-hidden="true">&lt;</span>
     </a>
+    <SiteMenu tone="light" corner />
 
     <header class="murals-sub-header">
       <h1 class="murals-sub-title">{displayTitle}</h1>

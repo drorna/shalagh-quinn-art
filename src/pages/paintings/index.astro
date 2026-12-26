@@ -1,0 +1,61 @@
+---
+/* Paintings — the third item under "portfolio" in Shalagh's Canva menu
+   (Dec 2026), in the white sheet style. It shows her paintings from the
+   same image folder as /prints/; words in pages/paintings.md. */
+import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
+import type { ImageMetadata } from "astro";
+import SheetLayout from "../../layouts/SheetLayout.astro";
+import { inline, paragraphs } from "../../lib/sheet-text";
+
+const entry = await getEntry("pages", "paintings");
+const f = entry?.data ?? { title: "Paintings" };
+const body = paragraphs(entry?.body ?? "");
+
+const imports = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/images/prints/print-*.{jpg,jpeg,JPG,JPEG,png,PNG,webp}",
+  { eager: true },
+);
+const paintings = Object.entries(imports)
+  .map(([path, mod]) => ({ src: mod.default, filename: (path.split("/").pop() || "image").trim() }))
+  .sort((a, b) => a.filename.localeCompare(b.filename));
+---
+
+<SheetLayout title="paintings — shalagh quinn">
+  <h1 class="sheet-title">{f.title || "Paintings"}</h1>
+  {f.subtitle && <p class="sheet-subtitle">{f.subtitle}</p>}
+  {body.map((p) => <p class="sheet-text" set:html={inline(p)} />)}
+
+  <section class="paintings-grid" data-lightbox-gallery aria-label="paintings">
+    {paintings.map((p) => (
+      <figure class="paintings-grid__item">
+        <Image
+          src={p.src}
+          alt="Painting by Shalagh Quinn"
+          widths={[300, 500, 800]}
+          sizes="(min-width: 560px) 258px, 45vw"
+          quality={82}
+          loading="lazy"
+        />
+      </figure>
+    ))}
+  </section>
+</SheetLayout>
+
+<style>
+  .paintings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .paintings-grid__item {
+    margin: 0;
+  }
+  .paintings-grid__item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+  }
+</style>

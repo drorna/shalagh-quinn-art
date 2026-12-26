@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { getEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteMenu from "../../components/SiteMenu.astro";
 import handMurals from "../../assets/images/murals/_hand-murals.png";
 import { tilesFor, type MuralTile } from "../../lib/mural-tiles";
 import "../../styles/mural-tiles.css";
@@ -69,6 +70,7 @@ function tileStyle(t: MuralTile): string {
     <a href="/" class="murals-page__back" aria-label="back home">
       <span aria-hidden="true">&lt;</span>
     </a>
+    <SiteMenu tone="light" corner />
 
     <!-- Intro -->
     <section class="murals-intro">
