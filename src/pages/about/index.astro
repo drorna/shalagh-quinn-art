@@ -15,16 +15,16 @@ const f = entry?.data ?? { title: "Shalagh" };
 const body = paragraphs(entry?.body ?? "");
 ---
 
-<SheetLayout title="about — shalagh quinn" description={f.lead}>
+<SheetLayout title="about — shalagh quinn" description={f.lead} class="about-sheet">
   <h1 class="sheet-title">{f.title || "Shalagh"}</h1>
   {f.subtitle && <p class="sheet-subtitle">{f.subtitle}</p>}
 
-  <figure class="sheet-figure">
+  <figure class="sheet-figure about-photo">
     <Image
       src={butterfly}
       alt="Shalagh laughing in front of her butterfly mural"
-      widths={[480, 600]}
-      sizes="(min-width: 560px) 524px, 92vw"
+      widths={[420, 600]}
+      sizes="(min-width: 560px) 497px, 89vw"
       quality={86}
       loading="eager"
     />
@@ -44,11 +44,29 @@ const body = paragraphs(entry?.body ?? "");
 </SheetLayout>
 
 <style>
-  /* "a journey of the heart" is lighter than the mural page's lead */
+  /* Gaps measured from the Canva board, in Canva units (--u). */
+  :global(.about-sheet .sheet-page__body) {
+    padding-top: calc(36.5 * var(--u));
+  }
+  :global(.about-sheet) .sheet-subtitle {
+    margin-top: calc(20.5 * var(--u));
+  }
+  .about-photo {
+    margin-top: calc(21 * var(--u));
+    width: 97.7%;
+  }
+  :global(.about-sheet) .sheet-heading {
+    margin-top: calc(48.5 * var(--u));
+  }
+  /* "a journey of the heart" is regular italic, not bold */
   .sheet-lead--light {
+    margin-top: calc(27.5 * var(--u));
     font-weight: 400;
   }
   .sheet-lead--light + .sheet-text {
-    margin-top: 18px;
+    margin-top: calc(27 * var(--u));
+  }
+  :global(.about-sheet) .sheet-text + .sheet-text {
+    margin-top: calc(27 * var(--u));
   }
 </style>
