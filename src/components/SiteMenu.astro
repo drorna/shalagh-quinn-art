@@ -104,11 +104,14 @@ const portfolioOpen = portfolio.some((p) => isOn(p.href));
 </script>
 
 <style>
+  /* Sizes measured from the Canva board (474 units = one page width);
+     --mu turns a Canva unit into CSS pixels, like the sheet pages. */
   .site-menu {
+    --mu: calc(min(100vw, 560px) / 474);
     position: relative;
     z-index: 50;
-    width: 26px;
-    height: 20px;
+    width: calc(36 * var(--mu));
+    height: calc(21 * var(--mu));
   }
 
   .site-menu--corner {
@@ -117,47 +120,50 @@ const portfolioOpen = portfolio.some((p) => isOn(p.href));
     right: clamp(1.5rem, 4vw, 3rem);
   }
 
-  .site-menu--corner .site-menu__panel {
-    left: auto;
-    right: -14px;
-  }
-
-  .site-menu--corner .site-menu__close {
-    margin-left: auto;
-  }
-
   .site-menu__toggle {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 26px;
-    height: 20px;
-    padding: 3px 0;
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
     background: none;
     border: 0;
     cursor: pointer;
   }
 
   .site-menu__toggle span {
-    display: block;
+    position: absolute;
+    left: 0;
     width: 100%;
-    height: 1.5px;
+    height: max(1.5px, calc(2 * var(--mu)));
     background: #000;
   }
+
+  .site-menu__toggle span:nth-child(1) { top: 0; }
+  .site-menu__toggle span:nth-child(2) { top: calc(9.5 * var(--mu)); }
+  .site-menu__toggle span:nth-child(3) { top: calc(19 * var(--mu)); }
 
   .site-menu--light .site-menu__toggle span {
     background: #fff;
   }
 
+  /* Panel: the black frame from the board, 242 x 362 units, opened over
+     the page's top-left corner (the three lines sit 21/25 units in). */
   .site-menu__panel {
     position: absolute;
-    top: -14px;
-    left: -14px;
-    min-width: 200px;
-    padding: 16px 40px 30px 22px;
+    top: calc(-25 * var(--mu));
+    left: calc(-21 * var(--mu));
+    width: calc(242 * var(--mu));
+    min-height: calc(362 * var(--mu));
+    padding: calc(35 * var(--mu)) calc(20 * var(--mu)) calc(62.5 * var(--mu)) calc(37 * var(--mu));
     background: #000;
     color: #fff;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+    box-sizing: border-box;
+  }
+
+  .site-menu--corner .site-menu__panel {
+    left: auto;
+    right: calc(-21 * var(--mu));
   }
 
   .site-menu__panel[hidden] {
@@ -166,20 +172,26 @@ const portfolioOpen = portfolio.some((p) => isOn(p.href));
 
   .site-menu__close {
     display: block;
-    width: 26px;
-    height: 20px;
+    position: relative;
+    left: calc(-4 * var(--mu));
+    width: calc(36 * var(--mu));
+    height: max(1.5px, calc(2 * var(--mu)));
     padding: 0;
-    margin: 0 0 26px;
-    background: none;
+    margin: 0;
+    background: #fff;
     border: 0;
     cursor: pointer;
   }
 
+  /* bigger tap target around the thin line */
+  .site-menu__close::after {
+    content: "";
+    position: absolute;
+    inset: calc(-14 * var(--mu)) calc(-8 * var(--mu));
+  }
+
   .site-menu__close span {
-    display: block;
-    width: 22px;
-    height: 1.5px;
-    background: #fff;
+    display: none;
   }
 
   .site-menu__list,
@@ -189,8 +201,12 @@ const portfolioOpen = portfolio.some((p) => isOn(p.href));
     padding: 0;
   }
 
+  .site-menu__list {
+    margin-top: calc(73.5 * var(--mu));
+  }
+
   .site-menu__list > li + li {
-    margin-top: 16px;
+    margin-top: calc(24 * var(--mu));
   }
 
   .site-menu__list a,
@@ -201,8 +217,8 @@ const portfolioOpen = portfolio.some((p) => isOn(p.href));
     font-family: Arial, "Helvetica Neue", Helvetica, Arimo, sans-serif;
     font-weight: 700;
     font-style: italic;
-    font-size: 16px;
-    line-height: 1.2;
+    font-size: calc(21.3 * var(--mu));
+    line-height: 1.36;
     background: none;
     border: 0;
     padding: 0;
@@ -211,7 +227,7 @@ const portfolioOpen = portfolio.some((p) => isOn(p.href));
   }
 
   .site-menu__sub {
-    padding: 8px 0 0 16px;
+    padding: calc(10 * var(--mu)) 0 0 calc(16 * var(--mu));
   }
 
   .site-menu__sub[hidden] {
@@ -219,20 +235,13 @@ const portfolioOpen = portfolio.some((p) => isOn(p.href));
   }
 
   .site-menu__sub li + li {
-    margin-top: 6px;
+    margin-top: calc(8 * var(--mu));
   }
 
   .site-menu__sub a {
     font-family: "Times New Roman", Times, Tinos, serif;
     font-weight: 400;
     font-style: normal;
-    font-size: 17px;
-  }
-
-  .site-menu a[aria-current="page"] {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
   }
 
   .site-menu a:hover,

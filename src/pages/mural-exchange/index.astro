@@ -49,7 +49,7 @@ const titleWords = (f.title || "Mural Exchange").split(/\s+/);
       src={heroShed}
       alt="Face and leaves mural painted on a shed"
       widths={[480, 720, 1000]}
-      sizes="(min-width: 560px) 524px, 92vw"
+      sizes="(min-width: 560px) 510px, 91vw"
       quality={84}
       loading="eager"
     />
@@ -58,17 +58,17 @@ const titleWords = (f.title || "Mural Exchange").split(/\s+/);
   {parts.map((s) => (
     <>
       {before[s.slug] && (
-        <figure class="sheet-figure sheet-figure--spaced">
+        <figure class="sheet-figure sheet-figure--before">
           <Image
             src={before[s.slug].src}
             alt={before[s.slug].alt}
             widths={[480, 720, 1000]}
-            sizes="(min-width: 560px) 524px, 92vw"
+            sizes="(min-width: 560px) 510px, 91vw"
             quality={84}
           />
         </figure>
       )}
-      <section class="sheet-section">
+      <section class:list={["sheet-section", s.slug && `sec--${s.slug}`]}>
         {s.heading && <h2 class="sheet-heading">{s.heading}</h2>}
         {afterHeading[s.slug] && (
           <figure class="sheet-figure">
@@ -76,7 +76,7 @@ const titleWords = (f.title || "Mural Exchange").split(/\s+/);
               src={afterHeading[s.slug].src}
               alt={afterHeading[s.slug].alt}
               widths={[480, 720, 1000]}
-              sizes="(min-width: 560px) 524px, 92vw"
+              sizes="(min-width: 560px) 510px, 91vw"
               quality={84}
             />
           </figure>
@@ -94,7 +94,33 @@ const titleWords = (f.title || "Mural Exchange").split(/\s+/);
 </SheetLayout>
 
 <style>
-  .sheet-figure--spaced {
-    margin-top: 44px;
+  /* Gaps measured from the Canva board, in Canva units (--u). */
+  .sec--the-value-of-space .sheet-text + .sheet-text {
+    margin-top: calc(57 * var(--u));
+  }
+  .sheet-figure--before {
+    margin-top: calc(81 * var(--u));
+  }
+  .sheet-figure--before + .sheet-section > .sheet-heading {
+    margin-top: calc(79.5 * var(--u));
+  }
+  .sec--reviews > .sheet-heading {
+    margin-top: calc(105.5 * var(--u));
+  }
+  .sec--reviews > .sheet-figure {
+    margin-top: calc(38.5 * var(--u));
+    width: 95.6%;
+  }
+  .sec--reviews > .sheet-figure + .sheet-text {
+    margin-top: calc(40 * var(--u));
+  }
+  .sec--the-story-of-painting > .sheet-heading {
+    margin-top: calc(213.5 * var(--u));
+  }
+  .sec--the-story-of-painting > .sheet-figure {
+    margin-top: calc(59.5 * var(--u));
+  }
+  .sec--the-story-of-painting > .sheet-figure + .sheet-text {
+    margin-top: calc(33 * var(--u));
   }
 </style>

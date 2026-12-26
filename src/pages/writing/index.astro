@@ -1,6 +1,7 @@
 ---
 import { getEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { inline } from "../../lib/sheet-text";
 import SiteMenu from "../../components/SiteMenu.astro";
 
 // All copy comes from /content/pages/writing.md — drorna writes prose
@@ -30,7 +31,7 @@ const paragraphs = (entry?.body ?? "")
 
       <div class="writing-page__body">
         {paragraphs.map((p, i) => (
-          <p>{p}</p>
+          <p set:html={inline(p)} />
         ))}
       </div>
     </article>
