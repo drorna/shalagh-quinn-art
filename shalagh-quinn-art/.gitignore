@@ -1,0 +1,6 @@
+# Obsidian per-user state (UI layout, plugin install, cache).
+# The .md content is the source of truth and IS tracked.
+.obsidian/
+
+# macOS
+.DS_Store
