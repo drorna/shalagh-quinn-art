@@ -57,7 +57,7 @@ function tileStyle(t: MuralTile): string {
 
 <BaseLayout title={`${displayTitle} — murals — shalagh quinn`} bare>
   <div class="murals-page">
-    <SiteMenu tone="light" cornerLeft />
+    <SiteMenu tone="dark" cornerLeft />
 
     <header class="murals-sub-header">
       <h1 class="murals-sub-title">{displayTitle}</h1>
@@ -115,14 +115,14 @@ function tileStyle(t: MuralTile): string {
 
 <style>
   :global(body.is-bare) {
-    background: #000;
-    color: #fff;
+    background: #fff;
+    color: #000;
     font-family: var(--font-sans);
   }
 
   .murals-page {
-    background: #000;
-    color: #fff;
+    background: #fff;
+    color: #000;
     min-height: 100vh;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -142,7 +142,7 @@ function tileStyle(t: MuralTile): string {
 
   .murals-sub-title {
     margin: 0;
-    color: #fff;
+    color: #000;
     font-family: "Caveat", "Patrick Hand", cursive;
     font-weight: 700;
     font-size: clamp(2.5rem, 6vw, 4.5rem);

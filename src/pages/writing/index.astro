@@ -19,7 +19,7 @@ const paragraphs = (entry?.body ?? "")
     <a href="/" class="writing-page__back" aria-label="back home">
       <span aria-hidden="true">&lt;</span>
     </a>
-    <SiteMenu tone="light" corner />
+    <SiteMenu tone="dark" corner />
 
     <article class="writing-page__inner">
       <header class="writing-page__header">
@@ -40,14 +40,14 @@ const paragraphs = (entry?.body ?? "")
 
 <style>
   :global(body.is-bare) {
-    background: #000;
-    color: #fff;
+    background: #fff;
+    color: #000;
     font-family: var(--font-sans);
   }
 
   .writing-page {
-    background: #000;
-    color: #fff;
+    background: #fff;
+    color: #000;
     min-height: 100vh;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -59,7 +59,7 @@ const paragraphs = (entry?.body ?? "")
     position: absolute;
     top: clamp(var(--sp-3), 4vw, var(--sp-6));
     left: clamp(var(--sp-3), 4vw, var(--sp-6));
-    color: #fff;
+    color: #000;
     font-family: Arial, "Arial Hebrew", "Helvetica Neue", sans-serif;
     font-weight: 700;
     font-size: clamp(1.6rem, 3vw, 2.4rem);
@@ -83,7 +83,7 @@ const paragraphs = (entry?.body ?? "")
     font-family: "Times New Roman", Times, serif;
     font-size: clamp(2.2rem, 5vw, 3.4rem);
     font-weight: 400;
-    color: #fff;
+    color: #000;
     line-height: 1.05;
   }
 
@@ -93,14 +93,14 @@ const paragraphs = (entry?.body ?? "")
     font-style: italic;
     font-weight: 400;
     font-size: clamp(1.1rem, 1.6vw, 1.4rem);
-    color: #fff;
+    color: #000;
   }
 
   .writing-page__body {
     font-family: "Times New Roman", Times, serif;
     font-size: clamp(1.05rem, 1.4vw, 1.2rem);
     line-height: 1.6;
-    color: #fff;
+    color: #000;
   }
 
   .writing-page__body p {
