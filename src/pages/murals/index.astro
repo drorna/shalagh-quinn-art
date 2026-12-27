@@ -162,6 +162,8 @@ function tileStyle(t: MuralTile): string {
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     padding: clamp(var(--sp-4), 5vw, var(--sp-8)) clamp(var(--sp-3), 4vw, var(--sp-8)) var(--sp-16);
+    /* room under the three-line menu, now pinned top-left */
+    padding-top: calc(clamp(1.7rem, 4.4vw, 3.4rem) + 3.25rem);
     position: relative;
   }
 
