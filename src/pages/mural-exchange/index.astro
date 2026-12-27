@@ -35,6 +35,11 @@ const afterHeading: Record<string, Photo> = {
   },
 };
 
+// The first section's heading, "explore gallery >", is a button to the
+// new /gallery/ page (Dec 27, 2026) rather than a heading.
+const isGalleryLink = (h: string) => /^explore gallery/i.test(h.trim());
+const linkLabel = (h: string) => h.replace(/\s*>\s*$/, "").trim();
+
 const titleWords = (f.title || "Mural Exchange").split(/\s+/);
 ---
 
@@ -69,7 +74,13 @@ const titleWords = (f.title || "Mural Exchange").split(/\s+/);
         </figure>
       )}
       <section class:list={["sheet-section", s.slug && `sec--${s.slug}`]}>
-        {s.heading && <h2 class="sheet-heading">{s.heading}</h2>}
+        {s.heading && isGalleryLink(s.heading) ? (
+          <p class="sheet-button-row">
+            <a href="/gallery/" class="sheet-button">{linkLabel(s.heading)} <span aria-hidden="true">&gt;</span></a>
+          </p>
+        ) : (
+          s.heading && <h2 class="sheet-heading">{s.heading}</h2>
+        )}
         {afterHeading[s.slug] && (
           <figure class="sheet-figure">
             <Image
@@ -94,6 +105,36 @@ const titleWords = (f.title || "Mural Exchange").split(/\s+/);
 </SheetLayout>
 
 <style>
+  /* "explore gallery >" button: same face as the headings (Arial bold
+     italic), right-aligned where the heading stood, in a thin black
+     rounded frame. */
+  .sheet-button-row {
+    margin: calc(27.5 * var(--u)) 0 0;
+    text-align: right;
+  }
+  .sheet-button {
+    display: inline-block;
+    padding: calc(9 * var(--u)) calc(20 * var(--u));
+    border: max(1.5px, calc(2 * var(--u))) solid #000;
+    border-radius: calc(30 * var(--u));
+    color: #000;
+    text-decoration: none;
+    font-family: var(--sheet-sans);
+    font-weight: 700;
+    font-style: italic;
+    font-size: calc(21.3 * var(--u));
+    line-height: 1.36;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .sheet-button:hover,
+  .sheet-button:focus-visible {
+    background: #000;
+    color: #fff;
+  }
+  .sheet-button-row + .sheet-text {
+    margin-top: calc(44.5 * var(--u));
+  }
+
   /* Gaps measured from the Canva board, in Canva units (--u). */
   .sec--the-value-of-space .sheet-text + .sheet-text {
     margin-top: calc(57 * var(--u));

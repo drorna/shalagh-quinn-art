@@ -12,21 +12,25 @@ interface Props {
      top-left already holds the "<" back arrow); the panel then opens
      towards the left. */
   corner?: boolean;
+  /* cornerLeft: pin to the page's top-left corner (portfolio pages,
+     Dec 27 2026: lines on the left, no back arrow); the panel opens to
+     the right as on the white pages. */
+  cornerLeft?: boolean;
   class?: string;
 }
-const { tone = "dark", corner = false, class: extra } = Astro.props;
+const { tone = "dark", corner = false, cornerLeft = false, class: extra } = Astro.props;
 
 const path = Astro.url.pathname;
 const isOn = (href: string) => path === href || path.startsWith(href);
 const portfolio = [
-  { label: "mural", href: "/murals/" },
+  { label: "murals", href: "/murals/" },
   { label: "portraits", href: "/portraits/" },
   { label: "paintings", href: "/paintings/" },
 ];
 const portfolioOpen = portfolio.some((p) => isOn(p.href));
 ---
 
-<div class:list={["site-menu", `site-menu--${tone}`, { "site-menu--corner": corner }, extra]} data-site-menu>
+<div class:list={["site-menu", `site-menu--${tone}`, { "site-menu--corner": corner, "site-menu--corner-left": cornerLeft }, extra]} data-site-menu>
   <button
     type="button"
     class="site-menu__toggle"
@@ -118,6 +122,12 @@ const portfolioOpen = portfolio.some((p) => isOn(p.href));
     position: absolute;
     top: clamp(1.7rem, 4.4vw, 3.4rem);
     right: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .site-menu--corner-left {
+    position: absolute;
+    top: clamp(1.7rem, 4.4vw, 3.4rem);
+    left: clamp(1.5rem, 4vw, 3rem);
   }
 
   .site-menu__toggle {

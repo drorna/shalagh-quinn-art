@@ -1,0 +1,64 @@
+---
+/* Gallery — new page (Dec 27, 2026), opened by the "explore gallery"
+   button at the top of /mural-exchange/. Photos come from Shalagh's
+   Drive folder "gallery" plus her Portugal mural photos, resized for
+   the web into src/assets/images/gallery/ (order = file name).
+   Words: pages/gallery.md in the Obsidian vault (title, optional
+   subtitle and text). Tapping a photo opens it large (lightbox). */
+import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
+import type { ImageMetadata } from "astro";
+import SheetLayout from "../../layouts/SheetLayout.astro";
+import { inline, paragraphs } from "../../lib/sheet-text";
+
+const entry = await getEntry("pages", "gallery");
+const f = entry?.data ?? { title: "Gallery" };
+const body = paragraphs(entry?.body ?? "");
+
+const imports = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/images/gallery/*.{jpg,jpeg,JPG,JPEG,png,PNG,webp}",
+  { eager: true },
+);
+const photos = Object.entries(imports)
+  .map(([path, mod]) => ({ src: mod.default, filename: (path.split("/").pop() || "image").trim() }))
+  .sort((a, b) => a.filename.localeCompare(b.filename));
+---
+
+<SheetLayout title="gallery — shalagh quinn" description={f.subtitle}>
+  <h1 class="sheet-title">{f.title || "Gallery"}</h1>
+  {f.subtitle && <p class="sheet-subtitle">{f.subtitle}</p>}
+  {body.map((p) => <p class="sheet-text" set:html={inline(p)} />)}
+
+  <section class="gallery-grid" data-lightbox-gallery aria-label="mural gallery">
+    {photos.map((p, i) => (
+      <figure class="gallery-grid__item">
+        <Image
+          src={p.src}
+          alt="Mural by Shalagh Quinn"
+          widths={[300, 500, 800, 1200]}
+          sizes="(min-width: 560px) 258px, 45vw"
+          quality={82}
+          loading={i < 4 ? "eager" : "lazy"}
+        />
+      </figure>
+    ))}
+  </section>
+</SheetLayout>
+
+<style>
+  .gallery-grid {
+    column-count: 2;
+    column-gap: calc(8 * var(--u));
+    margin-top: calc(28 * var(--u));
+  }
+  .gallery-grid__item {
+    margin: 0 0 calc(8 * var(--u));
+    break-inside: avoid;
+  }
+  .gallery-grid__item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+  }
+</style>

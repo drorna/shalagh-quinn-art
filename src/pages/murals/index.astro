@@ -68,10 +68,7 @@ function tileStyle(t: MuralTile): string {
 
 <BaseLayout title="murals — shalagh quinn" bare>
   <div class="murals-page">
-    <a href="/" class="murals-page__back" aria-label="back home">
-      <span aria-hidden="true">&lt;</span>
-    </a>
-    <SiteMenu tone="light" corner />
+    <SiteMenu tone="light" cornerLeft />
 
     <!-- Intro -->
     <section class="murals-intro">
@@ -168,21 +165,6 @@ function tileStyle(t: MuralTile): string {
     position: relative;
   }
 
-  .murals-page__back {
-    position: absolute;
-    top: clamp(var(--sp-3), 4vw, var(--sp-6));
-    left: clamp(var(--sp-3), 4vw, var(--sp-6));
-    color: #fff;
-    font-family: Arial, "Arial Hebrew", "Helvetica Neue", sans-serif;
-    font-weight: 700;
-    font-size: clamp(1.6rem, 3vw, 2.4rem);
-    line-height: 1;
-    opacity: 0.85;
-    transition: opacity var(--duration-fast) var(--ease-out);
-    z-index: 5;
-  }
-
-  .murals-page__back:hover { opacity: 1; }
 
   /* ---------- Intro ---------- */
   .murals-intro {
