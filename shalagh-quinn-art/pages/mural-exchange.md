@@ -5,7 +5,7 @@ subtitle: exchanging space
 
 ## explore gallery  >
 
-the value of space comes from our experience within it.
+*the value of space comes from our experience within it.*
 
 My life's work is transforming spaces and extracting their existing energy through art. Since 2020 I have been traveling the world painting walls through exchanges. I am being led by my heart towards people and places that inspire me and allow the inspiration to transform the spaces I visit. I do not have one style, each piece is a direct reflection of the energy of the environment.
 
