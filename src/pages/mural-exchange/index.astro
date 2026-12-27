@@ -134,6 +134,17 @@ const titleWords = (f.title || "Mural Exchange").split(/\s+/);
   .sheet-button-row + .sheet-text {
     margin-top: calc(44.5 * var(--u));
   }
+  /* Opening line under the button (written in *italics* in the note):
+     light grey italic, regular weight (Dec 27, 2026). */
+  .sec--explore-gallery .sheet-lead {
+    font-weight: 400;
+  }
+  .sheet-button-row + .sheet-lead {
+    margin-top: calc(44.5 * var(--u));
+  }
+  .sec--explore-gallery .sheet-lead + .sheet-text {
+    margin-top: calc(28 * var(--u));
+  }
 
   /* Gaps measured from the Canva board, in Canva units (--u). */
   .sec--the-value-of-space .sheet-text + .sheet-text {
