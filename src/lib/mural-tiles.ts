@@ -54,15 +54,18 @@ export function allTiles(): MuralTile[] {
   return (tilesJson as MuralTile[]).slice().sort(byPosition);
 }
 
-/** Tiles for one board: rows authored on the page slug plus rows whose
- *  label slugifies to it (the dynamic-from-label contract). */
+/** Tiles for one board: rows authored on the page slug. A row whose label
+ *  slugifies to it (the /murals/ cover that links here) is added only when
+ *  the page has no tiles of its own — otherwise the cover you just clicked
+ *  showed up again on the location page, laid over its photos (Dec 28,
+ *  2026 fix). */
 export function tilesFor(page: string): MuralTile[] {
   const seen = new Set<string>();
   const acc: MuralTile[] = [];
   for (const t of allTiles()) {
     if (t.page === page && !seen.has(t.id)) { seen.add(t.id); acc.push(t); }
   }
-  if (page !== "home") {
+  if (page !== "home" && acc.length === 0) {
     for (const t of allTiles()) {
       if (slugify(t.label) === page && !seen.has(t.id)) { seen.add(t.id); acc.push(t); }
     }
