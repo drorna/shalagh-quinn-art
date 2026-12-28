@@ -1,0 +1,23 @@
+name: Trigger site rebuild
+
+# Every push to this content repo pokes the shalagh.com site's
+# Cloudflare Pages deploy hook, so the live site rebuilds with the
+# new text within ~1-2 minutes. The hook URL is stored as the repo
+# secret CLOUDFLARE_DEPLOY_HOOK (Settings -> Secrets -> Actions).
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Cloudflare Pages deploy hook
+        run: |
+          if [ -z "${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}" ]; then
+            echo "CLOUDFLARE_DEPLOY_HOOK secret is not set — skipping."
+            exit 1
+          fi
+          curl -fsS -X POST "${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}"
+          echo "Deploy hook pinged."
